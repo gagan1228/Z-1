@@ -1,0 +1,11 @@
+const express=require('express')
+const userssController=require('./../controllers/userssController')
+const router=express.Router()
+router.route('/userregister').post(userssController.signupuser)
+router.route('/userlogin').post(userssController.login)
+router.route('/googlesign').post(userssController.signuporloginwithgoogle)
+router.route('/users').get(userssController.getAllUsers)
+router.route('/address').post(userssController.protect,userssController.addaddress)
+router.route('/forgotpassword').post(userssController.forgotPassword)
+router.route('/resetpassword/:token').post(userssController.ResetPassword)
+module.exports=router
